@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Étudiant | UL Connexion</title>
+    <link rel="stylesheet" href="connexion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-side-info">
+            <div class="ul-logo-container">
+                <img src="LOGO-COULEUR-TRANSP.png" alt="Logo UL">
+            </div>
+            <h1>Bienvenue sur PAUL 2.0</h1>
+            <p>Le portail unique pour la gestion de votre parcours académique à l'Université de Lomé.</p>
+        </div>
+
+        <div class="login-form-area">
+            <div class="form-box">
+                <h2>Connexion</h2>
+                <p class="subtitle">Identifiez-vous pour accéder à votre espace</p>
+
+                <form id="authForm">
+                    <div class="input-field">
+                        <label>Numéro de Matricule</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user-graduate"></i>
+                            <input type="text" id="matricule" placeholder="Ex: 1234567" required>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label>Mot de passe</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div id="errorMessage" class="error-msg"></div>
+
+                    <button type="submit" class="btn-auth">
+                        <span>Se connecter</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="form-links">
+                    <a href="#">Récupérer mon compte</a>
+                    <a href="index.html">Retour au site officiel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('authForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const matricule = document.getElementById('matricule').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+
+            
+            if (matricule === "2026UL" && password === "admin123") {
+                errorDiv.innerText = 
+                  "Connexion réussie ! Bienvenue dans votre espace PAUL 2.0." ;
+                errorDiv.style.display ="block"
+                window.location.href = "index.html"; 
+           if else  (matricule ==="2026UL" && paaword ==="Student") {
+                errorDiv.innerText =
+                    "Bonjour a vous Mr ";
+                errorDiv.innerText = "block"
+                window.location.href = "prof-dashboard.html";
+                } else {
+                errorDiv.style.display ="block";
+                }
+                 } else {
+                errorDiv.innerText = "Matricule ou mot de passe incorrect. Veuillez réessayer.";
+                errorDiv.style.display = "block";
+            }
+            
+        });
+    </script>
+</body>
+</html>

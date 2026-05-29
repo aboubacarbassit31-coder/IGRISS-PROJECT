@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>PAUL 2.0 | Facultés</title>
+    <link rel="stylesheet" href="faculte.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">PAUL<span>2.0</span></div>
+    <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="faculte.html">Facultés</a></li>
+        <li><a href="ressources.html">Ressources</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="user-actions">
+        <!-- Ton bouton vert "Mon Espace" -->
+        <a href="#" class="btn-login">Mon Espace</a>
+    </div>
+</nav>
+    <main class="main-content">
+        <h1>Liste des Facultés</h1>
+        <div class="facultes-list">
+            <div class="fac-card">FASEG (Économie)</div>
+            <div class="fac-card">FDS (Sciences)</div>
+            <div class="fac-card">FLLA (Lettres)</div>
+        </div>
+    </main>
+    <script>
+    // 1. GESTION DES REDIRECTIONS (Navigation)
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const destination = this.getAttribute('href');
+            if (destination !== "#" && destination !== "") {
+                window.location.href = destination;
+            }
+        });
+    });
+
+    // 2. GESTION DU MODE SOMBRE
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if(document.body.classList.contains('dark-mode')) {
+                themeBtn.innerHTML = '<i class="fas fa-sun"></i> Mode Clair';
+            } else {
+                themeBtn.innerHTML = '<i class="fas fa-moon"></i> Mode Sombre';
+            }
+        });
+    }
+
+    // 3. RECHERCHE DE DOSSIERS (Pour la page ressources.html)
+    const searchInput = document.getElementById('fileSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const searchValue = e.target.value.toLowerCase();
+            document.querySelectorAll('.folder-card').forEach(folder => {
+                const folderName = folder.innerText.toLowerCase();
+                folder.style.display = folderName.includes(searchValue) ? 'block' : 'none';
+            });
+        });
+    }
+</script>
+</body>
+</html>
+ 
+ 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUL 2.0 | Accueil</title>
+    <link rel="stylesheet" href="acceuil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">PAUL<span>2.0</span></div>
+    <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="faculte.html">Facultés</a></li>
+        <li><a href="ressources.html">Ressources</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="user-actions">
+         
+        <a href="#" class="btn-login">Mon Espace</a>
+    </div>
+</nav>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">PAUL<span>2.0</span></div>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="index.html" class="active"><i class="fas fa-home"></i> Accueil</a>
+            <a href="facultes.html"><i class="fas fa-university"></i> Facultés</a>
+            <a href="ressources.html"><i class="fas fa-folder-open"></i> Ressources</a>
+            <a href="inscriptions.html"><i class="fas fa-user-graduate"></i> Inscriptions</a>
+            <a href="resultats.html"><i class="fas fa-poll"></i> Résultats</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="theme-toggle"><i class="fas fa-moon"></i> Mode Sombre</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-nav">
+            <h1>Tableau de Bord</h1>
+        </header>
+        <section class="welcome-banner">
+            <h2>Bienvenue sur votre nouvel espace PAUL</h2>
+            <p>Sélectionnez une option dans le menu pour commencer.</p>
+        </section>
+    </main>
+   <script>
+    // 1. GESTION DES REDIRECTIONS (Navigation)
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const destination = this.getAttribute('href');
+            if (destination !== "#" && destination !== "") {
+                window.location.href = destination;
+            }
+        });
+    });
+
+    // 2. GESTION DU MODE SOMBRE
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if(document.body.classList.contains('dark-mode')) {
+                themeBtn.innerHTML = '<i class="fas fa-sun"></i> Mode Clair';
+            } else {
+                themeBtn.innerHTML = '<i class="fas fa-moon"></i> Mode Sombre';
+            }
+        });
+    }
+
+    // 3. RECHERCHE DE DOSSIERS (Pour la page ressources.html)
+    const searchInput = document.getElementById('fileSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const searchValue = e.target.value.toLowerCase();
+            document.querySelectorAll('.folder-card').forEach(folder => {
+                const folderName = folder.innerText.toLowerCase();
+                folder.style.display = folderName.includes(searchValue) ? 'block' : 'none';
+            });
+        });
+    }
+</script>
+</body>
+</html> 

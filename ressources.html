@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUL 2.0 | Ressources</title>
+    <!-- On garde le style global pour la barre de navigation -->
+    <link rel="stylesheet" href="style.css">
+    <!-- On ajoute ton nouveau fichier spécifique pour cette page -->
+    <link rel="stylesheet" href="ressources.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body> 
+
+    <nav class="navbar">
+        <div class="logo">PAUL<span>2.0</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="faculte.html">Facultés</a></li>
+            <li><a href="ressources.html" class="active">Ressources</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="#" class="btn-login">Mon Espace</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="ressources-header">
+            <h1>Bibliothèque Numérique</h1>
+            <p>Retrouvez tous vos supports de cours et documents académiques.</p>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="fileSearch" placeholder="Rechercher un document (ex: Microéconomie)...">
+            </div>
+        </header>
+
+        <section class="folder-grid">
+            <!-- Dossier Économie -->
+            <div class="folder-card">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>Comptabilité & Éco</h3>
+                <p>15 fichiers disponibles</p>
+                <button class="btn-open">Ouvrir</button>
+            </div>
+
+            <!-- Dossier Informatique -->
+            <div class="folder-card">
+                <i class="fas fa-code"></i>
+                <h3>Informatique</h3>
+                <p>24 fichiers disponibles</p>
+                <button class="btn-open">Ouvrir</button>
+            </div>
+
+            <!-- Dossier Mathématiques -->
+            <div class="folder-card">
+                <i class="fas fa-calculator"></i>
+                <h3>Mathématiques</h3>
+                <p>10 fichiers disponibles</p>
+                <button class="btn-open">Ouvrir</button>
+            </div>
+
+            <!-- Dossier Langues -->
+            <div class="folder-card">
+                <i class="fas fa-language"></i>
+                <h3>Anglais / Français</h3>
+                <p>8 fichiers disponibles</p>
+                <button class="btn-open">Ouvrir</button>
+            </div>
+        </section>
+    </main>
+ 
+</body>
+</html>

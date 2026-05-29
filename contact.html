@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUL 2.0 | Contact</title>
+  
+    <link rel="stylesheet" href="contact.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- La barre de navigation qui est présente partout -->
+    <nav class="navbar">
+        <div class="logo">PAUL<span>2.0</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="faculte.html">Facultés</a></li>
+            <li><a href="ressources.html">Ressources</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="#" class="btn-login">Mon Espace</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="contact-header">
+            <h1>Contactez-nous</h1>
+            <p>Une question ? Un partenariat ? Voici comment nous joindre.</p>
+        </header>
+
+        <section class="contact-grid">
+            <!-- Tes coordonnées de Développeur -->
+            <div class="folder-card">
+                <i class="fas fa-user-code" style="color: #27ae60;"></i>
+                <h3>Développeur Principal</h3>
+                <p><strong>Nom :</strong> [IDRISSOU Aboubacar]</p>
+                <p><strong>Expertise :</strong> Web Design & Info a IGRISS Cie</p>
+                <button class="btn-open">Envoyer un message</button>
+            </div>
+
+            <!-- Coordonnées de l'Entreprise Associée à l'UL -->
+            <div class="folder-card">
+                <i class="fas fa-building" style="color: #27ae60;"></i>
+                <h3>Partenaire IGRISS</h3>
+                <p><strong>Partenariat :</strong> Université de Lomé</p>
+                <p><strong>Service :</strong> Solutions Numériques</p>
+                <button class="btn-open">Site Partenaire</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Code JS pour que tes menus fonctionnent bien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const destination = this.getAttribute('href');
+                if (destination !== "#" && destination !== "") {
+                    window.location.href = destination;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

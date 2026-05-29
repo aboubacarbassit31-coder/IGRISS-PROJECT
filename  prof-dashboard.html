@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUL 2.0 | Espace Enseignant</title>
+    <link rel="stylesheet" href="prof.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PAUL<span>2.0</span></div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Tableau de bord</a></li>
+            <li><a href="index.html">Déconnexion</a></li>
+        </ul>
+        <div class="user-profile">
+            <span>Option : Professeur</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h1>Bonjour, Cher Enseignant 👋</h1>
+                <p>Content de vous revoir. Voici les actualités de la présidence et vos outils de gestion.</p>
+            </div>
+        </header>
+
+        <section class="admin-notice-board">
+            <div class="notice-card">
+                <div class="notice-icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <div class="notice-content">
+                    <h3>Note personnelle du Décanat</h3>
+                    <p id="personalNotice">Chargement de votre message de l'établissement...</p>
+                    <span class="notice-date">Aujourd'hui, Secrétariat de l'UL</span>
+                </div>
+                <button class="btn-action-notice" id="btnAcknowledge">Marquer comme lu</button>
+            </div>
+        </section>
+
+        <div class="prof-grid">
+            <section class="action-box">
+                <h2><i class="fas fa-file-upload"></i> Ajouter un support de cours</h2>
+                <form id="uploadCourseForm">
+                    <div class="input-group">
+                        <label>Titre du cours</label>
+                        <input type="text" placeholder="Ex: Macroéconomie 1" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Faculté / Filière cible</label>
+                        <select required>
+                            <option value="">Sélectionnez une faculté</option>
+                            <option value="faseg">FASEG (Économie & Gestion)</option>
+                            <option value="fds">FDS (Sciences)</option>
+                            <option value="fshs">FSHS (Sciences Humaines)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Fichier du cours (PDF, DOC)</label>
+                        <input type="file" required>
+                    </div>
+                    <button type="submit" class="btn-prof">Publier le cours</button>
+                </form>
+            </section>
+
+            <section class="action-box">
+                <h2><i class="fas fa-bullhorn"></i> Diffuser une annonce aux étudiants</h2>
+                <form id="announcementForm">
+                    <div class="input-group">
+                        <label>Sujet du message</label>
+                        <input type="text" placeholder="Ex: Report du cours de demain" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Écrivez votre message ici pour les étudiants inscrits..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-prof btn-alert">Envoyer l'information</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Simulation de messages dynamiques envoyés par l'université
+        const messagesDeLUL = [
+            "⚠️ Vos indemnités de correction du premier semestre ont été virées sur votre compte bancaire.",
+            "📅 Rappel : La réunion de coordination des enseignants de votre département aura lieu ce vendredi à 10h en Salle de Conseil.",
+            "📝 Les listes définitives des étudiants inscrits à votre unité d'enseignement sont prêtes pour impression.",
+            "🌟 Félicitations ! Votre dernier article de recherche a été validé par le comité scientifique de l'UL."
+        ];
+
+        
+        const messageAleatoire = messagesDeLUL[Math.floor(Math.random() * messagesDeLUL.length)];
+        document.getElementById('personalNotice').innerText = messageAleatoire;
+
+         
+        document.getElementById('btnAcknowledge').addEventListener('click', function() {
+            const card = this.parentElement;
+            card.style.opacity = '0.5';
+            card.style.transform = 'scale(0.98)';
+            this.innerText = "Lu ✓";
+            this.style.backgroundColor = "#7f8c8d";
+            this.disabled = true;
+        });
+
+        document.getElementById('uploadCourseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cours publié avec succès sur la page des ressources étudiantes !');
+        });
+
+        document.getElementById('announcementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Annonce envoyée instantanément sur le fil d\'actualité des étudiants !');
+        });
+    </script>
+</body>
+</html>

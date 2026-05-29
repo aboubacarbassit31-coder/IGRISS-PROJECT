@@ -1,0 +1,62 @@
+.ressources-header {
+    margin-bottom: 30px;
+}
+
+.ressources-header h1 {
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.folder-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.folder-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    border-color: var(--secondary);
+}
+
+.folder-card i {
+    font-size: 3rem;
+    color: #ffca28; /* Couleur dossier jaune */
+    margin-bottom: 15px;
+}
+
+.folder-card h3 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.folder-card span {
+    font-size: 0.85rem;
+    color: #888;
+}
+ .btn-open {
+    background-color: #27ae60;  
+    color: white;               
+    padding: 10px 20px;       
+    border: none;              
+    border-radius: 5px;       
+    cursor: pointer;           
+    transition: background 0.3s;  
+}
+
+ 
+.btn-open:hover {
+    background-color: #0056b3;  
+}
